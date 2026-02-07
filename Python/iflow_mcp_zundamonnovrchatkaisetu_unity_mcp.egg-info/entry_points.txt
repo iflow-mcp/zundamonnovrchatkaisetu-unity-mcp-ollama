@@ -1,0 +1,2 @@
+[console_scripts]
+unity-mcp = server:main

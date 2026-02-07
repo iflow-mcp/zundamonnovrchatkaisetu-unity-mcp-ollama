@@ -57,7 +57,6 @@ async def server_lifespan(server: FastMCP) -> AsyncIterator[Dict[str, Any]]:
 # Initialize MCP server
 mcp = FastMCP(
     "UnityMCP",
-    description="Unity Editor integration via Model Context Protocol with Ollama",
     lifespan=server_lifespan
 )
 
@@ -320,14 +319,15 @@ async def configure_ollama(host: str = None, port: int = None,
 # MCP Server settings
 MCP_SERVER_PORT = 6500
 
-# Run the server
-if __name__ == "__main__":
+def main():
+    """Entry point for uvx and direct execution."""
     logger.info("Starting MCP server using stdio transport")
     try:
-        # FastMCPライブラリが'tcp'または'port'パラメータをサポートしていないようなので、
-        # stdio トランスポートだけを使用します
         mcp.run(transport='stdio')
     except Exception as e:
         logger.error(f"Error starting MCP server: {e}")
         logger.info("Falling back to default mode")
-        mcp.run()  # パラメータなしでデフォルト動作
+        mcp.run()
+
+if __name__ == "__main__":
+    main()

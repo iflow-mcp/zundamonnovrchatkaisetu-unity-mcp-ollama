@@ -1,0 +1,57 @@
+[2025-02-07] 开始处理项目 unity-mcp-ollama
+[2025-02-07] 项目信息:
+- GitHub URL: https://github.com/ZundamonnoVRChatkaisetu/unity-mcp-ollama
+- Fork URL: https://github.com/iflow-mcp/zundamonnovrchatkaisetu-unity-mcp-ollama
+- Name: zundamonnovrchatkaisetu-unity-mcp-ollama
+- 本地路径: /app/auto-mcp-upload/data/3949
+
+[2025-02-07] 项目分析:
+1. 项目类型判断:
+   - 项目包含 Python 文件夹，包含 pyproject.toml 和 server.py
+   - 使用 FastMCP (mcp[cli]>=1.4.1)
+   - 支持 stdio 传输协议
+   - 这是一个 Python MCP 服务端项目，不是 SKILL 项目
+   - 不是 MCP 代理服务，提供真实的 MCP 服务
+
+2. 编程语言: Python
+
+3. 项目状态: 项目活跃，未过期
+
+4. 项目配置:
+   - 包名: unity-mcp -> iflow-mcp_zundamonnovrchatkaisetu-unity-mcp
+   - 版本: 0.1.0
+   - Python 要求: >=3.11 (修改自 >=3.12)
+   - 主要依赖: httpx, mcp[cli]
+   - 启动方式: python server.py 或 unity-mcp
+   - 传输协议: stdio
+
+5. 项目功能:
+   - Unity 编辑器集成
+   - 场景管理
+   - 对象管理
+   - 脚本管理
+   - 资产管理
+   - 材质管理
+   - 编辑器控制
+   - Ollama 本地 LLM 集成
+
+[2025-02-07] 保存语言类型: python
+
+[2025-02-07] 代码修改记录:
+1. 修改 pyproject.toml:
+   - 修改包名为 iflow-mcp_zundamonnovrchatkaisetu-unity-mcp
+   - 添加 [project.scripts] 配置: unity-mcp = "server:main"
+   - 修改 Python 版本要求为 >=3.11
+   - 添加 ollama_connection 到 py-modules
+
+2. 修改 server.py:
+   - 移除 FastMCP 初始化中的 description 参数 (版本兼容)
+   - 添加 main() 函数作为入口点
+
+[2025-02-07] 构建成功: 成功构建 dist/iflow_mcp_zundamonnovrchatkaisetu_unity_mcp-0.1.0-py3-none-any.whl
+
+[2025-02-07] 本地测试成功:
+- 成功获取到 37 个工具
+- 工具列表: get_scene_info, open_scene, save_scene, new_scene, change_scene, get_object_info, create_object, modify_object, delete_object, view_script, create_script, update_script, list_scripts, attach_script, set_material, undo, redo, play, pause, stop, build, execute_command, import_asset, instantiate_prefab, create_prefab, apply_prefab, get_object_properties, get_component_properties, find_objects_by_name, find_objects_by_tag, get_hierarchy, select_object, get_selected_object, get_asset_list, process_user_request, get_ollama_status, configure_ollama
+
+[2025-02-07] 保存包名: iflow-mcp_zundamonnovrchatkaisetu-unity-mcp

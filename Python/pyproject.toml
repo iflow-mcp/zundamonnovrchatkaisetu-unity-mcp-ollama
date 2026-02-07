@@ -1,13 +1,16 @@
 [project]
-name = "unity-mcp"
+name = "iflow-mcp_zundamonnovrchatkaisetu-unity-mcp"
 version = "0.1.0"
 description = "Unity MCP Server: A Unity package for Unity Editor integration via the Model Context Protocol (MCP)."
 readme = "README.md"
-requires-python = ">=3.12"
+requires-python = ">=3.11"
 dependencies = [
   "httpx>=0.28.1",
   "mcp[cli]>=1.4.1"
 ]
+
+[project.scripts]
+unity-mcp = "server:main"
 
 [build-system]
 requires = ["setuptools>=42", "wheel"]
@@ -15,7 +18,7 @@ build-backend = "setuptools.build_meta"
 
 [tool.setuptools]
 # These are the single-file modules at the root of the Python folder.
-py-modules = ["config", "server", "unity_connection"]
+py-modules = ["config", "server", "unity_connection", "ollama_connection"]
 
 # The "tools" subdirectory is a package.
 packages = ["tools"]
